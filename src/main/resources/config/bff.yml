@@ -6,6 +6,12 @@ server:
   port: ${PORT:8081}
 
 spring:
+  servlet:
+    multipart:
+      # El bff es un proxy: reenvía el cuerpo tal cual a cada microservicio. Con el multipart de
+      # Spring activo, el archivo se interpreta aquí (tope por defecto de 1 MB) y el cuerpo ya no
+      # llega completo al servicio. Desactivado, pasan fotos de hasta 5 MB y cada servicio valida su límite.
+      enabled: false
   security:
     oauth2:
       resourceserver:
